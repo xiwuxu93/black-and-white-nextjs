@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { ChevronRight, Home } from 'lucide-react'
 import { WithContext, BreadcrumbList } from 'schema-dts'
-import { canonicalUrl } from '@/lib/seo'
+import { canonicalUrl, getLocalePath } from '@/lib/seo'
 import { useParams } from 'next/navigation'
 
 interface BreadcrumbItem {
@@ -21,7 +21,7 @@ export function Breadcrumb({ items }: BreadcrumbProps) {
 
   const localizeUrl = (url: string) => {
     if (url.startsWith('/') && !url.startsWith('//')) {
-      return `/${locale}${url === '/' ? '' : url}`
+      return getLocalePath(url, locale)
     }
     return url
   }

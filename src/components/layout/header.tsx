@@ -23,6 +23,7 @@ import {
   Camera
 } from "lucide-react"
 import { Dictionary } from "@/locales"
+import { getLocalePath } from "@/lib/seo"
 
 interface HeaderProps {
   dict: Dictionary
@@ -41,37 +42,31 @@ export function Header({ dict }: HeaderProps) {
   const currentLocale = dict.locale || 'en'
 
   const getTargetLocaleUrl = (targetLocale: string) => {
-    if (!pathname) return `/${targetLocale}/`
-    const segments = pathname.split('/')
-    if (segments[1] === 'en' || segments[1] === 'es' || segments[1] === 'de' || segments[1] === 'ja') {
-      segments[1] = targetLocale
-      return segments.join('/') || `/${targetLocale}/`
-    }
-    return `/${targetLocale}${pathname}`
+    return getLocalePath(pathname || '/', targetLocale)
   }
 
   const navigation = [
-    { name: dict.common.home, href: `/${currentLocale}/` },
-    { name: dict.common.batch, href: `/${currentLocale}/batch-black-and-white-converter/` },
-    { name: dict.common.gallery, href: `/${currentLocale}/examples/` },
-    { name: dict.common.howToUse, href: `/${currentLocale}/how-to-use/` },
-    { name: dict.common.blog, href: `/${currentLocale}/blog/` },
+    { name: dict.common.home, href: getLocalePath('/', currentLocale) },
+    { name: dict.common.batch, href: getLocalePath('/batch-black-and-white-converter/', currentLocale) },
+    { name: dict.common.gallery, href: getLocalePath('/examples/', currentLocale) },
+    { name: dict.common.howToUse, href: getLocalePath('/how-to-use/', currentLocale) },
+    { name: dict.common.blog, href: getLocalePath('/blog/', currentLocale) },
     {
       name: dict.layout.headerMore,
       href: "#",
       children: [
-        { name: dict.common.logo, href: `/${currentLocale}/logo-to-black-and-white/`, icon: Layers, description: dict.layout.logoDesc },
-        { name: dict.png.heroTitle, href: `/${currentLocale}/png-to-black-and-white/`, icon: ImageIcon, description: dict.layout.pngDesc },
-        { name: dict.common.pdf, href: `/${currentLocale}/convert-pdf-to-black-and-white/`, icon: FileText, description: dict.layout.pdfDesc },
-        { name: dict.invert.heroBadge, href: `/${currentLocale}/invert-image-colors/`, icon: ImageIcon, description: dict.layout.invertDesc },
-        { name: dict.sepia.heroBadge, href: `/${currentLocale}/sepia-filter/`, icon: ImageIcon, description: dict.layout.sepiaDesc },
-        { name: dict.grayscale.heroBadge, href: `/${currentLocale}/grayscale-image-converter/`, icon: ImageIcon, description: dict.layout.grayscaleDesc },
-        { name: dict.newborn.heroBadge, href: `/${currentLocale}/newborn-photography-guide/`, icon: Camera, description: dict.layout.newbornDesc },
-        { name: dict.common.faq, href: `/${currentLocale}/faq/`, icon: HelpCircle, description: dict.layout.faqDesc },
-        { name: dict.common.contact, href: `/${currentLocale}/contact/`, icon: Mail, description: dict.layout.contactDesc },
-        { name: dict.common.about, href: `/${currentLocale}/about/`, icon: Info, description: dict.layout.aboutDesc },
-        { name: dict.common.privacy, href: `/${currentLocale}/privacy/`, icon: Shield, description: dict.layout.privacyDesc },
-        { name: dict.common.terms, href: `/${currentLocale}/terms/`, icon: FileText, description: dict.layout.termsDesc }
+        { name: dict.common.logo, href: getLocalePath('/logo-to-black-and-white/', currentLocale), icon: Layers, description: dict.layout.logoDesc },
+        { name: dict.png.heroTitle, href: getLocalePath('/png-to-black-and-white/', currentLocale), icon: ImageIcon, description: dict.layout.pngDesc },
+        { name: dict.common.pdf, href: getLocalePath('/convert-pdf-to-black-and-white/', currentLocale), icon: FileText, description: dict.layout.pdfDesc },
+        { name: dict.invert.heroBadge, href: getLocalePath('/invert-image-colors/', currentLocale), icon: ImageIcon, description: dict.layout.invertDesc },
+        { name: dict.sepia.heroBadge, href: getLocalePath('/sepia-filter/', currentLocale), icon: ImageIcon, description: dict.layout.sepiaDesc },
+        { name: dict.grayscale.heroBadge, href: getLocalePath('/grayscale-image-converter/', currentLocale), icon: ImageIcon, description: dict.layout.grayscaleDesc },
+        { name: dict.newborn.heroBadge, href: getLocalePath('/newborn-photography-guide/', currentLocale), icon: Camera, description: dict.layout.newbornDesc },
+        { name: dict.common.faq, href: getLocalePath('/faq/', currentLocale), icon: HelpCircle, description: dict.layout.faqDesc },
+        { name: dict.common.contact, href: getLocalePath('/contact/', currentLocale), icon: Mail, description: dict.layout.contactDesc },
+        { name: dict.common.about, href: getLocalePath('/about/', currentLocale), icon: Info, description: dict.layout.aboutDesc },
+        { name: dict.common.privacy, href: getLocalePath('/privacy/', currentLocale), icon: Shield, description: dict.layout.privacyDesc },
+        { name: dict.common.terms, href: getLocalePath('/terms/', currentLocale), icon: FileText, description: dict.layout.termsDesc }
       ]
     }
   ]
@@ -85,7 +80,7 @@ export function Header({ dict }: HeaderProps) {
       <div className="container flex h-16 items-center justify-between">
         {/* Logo and brand */}
         <div className="flex items-center space-x-2">
-          <Link href={`/${currentLocale}/`} className="flex items-center space-x-3 hover:opacity-80 transition-opacity">
+          <Link href={getLocalePath('/', currentLocale)} className="flex items-center space-x-3 hover:opacity-80 transition-opacity">
             <Image
               src="/logo.png"
               alt="BW Converter Logo"

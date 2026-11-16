@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { Card } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { ConverterExperience } from '@/components/home/converter-experience'
-import { canonicalUrl, getPageAlternates } from '@/lib/seo'
+import { canonicalUrl, getPageAlternates, getLocalePath } from '@/lib/seo'
 import { StructuredData } from '@/components/seo/structured-data'
 import { Layers, FileCode, CheckCircle, Info } from 'lucide-react'
 import { getDictionary } from '@/locales'
@@ -98,7 +98,7 @@ function LogoToBwSections({ dict }: { dict: any }) {
               <p className="text-gray-600 dark:text-gray-400 mb-6 max-w-2xl">
                 {dict.logo.tipDesc}
               </p>
-              <Link href={`/${dict.locale || 'en'}/`}>
+              <Link href={getLocalePath('/', dict.locale)}>
                 <Button variant="outline">{dict.logo.tipBtn}</Button>
               </Link>
             </div>
@@ -128,12 +128,12 @@ function LogoToBwSections({ dict }: { dict: any }) {
             {dict.logo.bulkDesc}
           </p>
           <div className="flex flex-wrap justify-center gap-4">
-            <Link href={`/${dict.locale || 'en'}/batch-black-and-white-converter`}>
+            <Link href={getLocalePath('/batch-black-and-white-converter', dict.locale)}>
               <Button size="lg" className="px-10">
                 {dict.logo.bulkBtn}
               </Button>
             </Link>
-            <Link href={`/${dict.locale || 'en'}/`}>
+            <Link href={getLocalePath('/', dict.locale)}>
               <Button variant="outline" size="lg">
                 {dict.logo.bulkBtnHome}
               </Button>

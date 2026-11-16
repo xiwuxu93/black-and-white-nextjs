@@ -1,43 +1,45 @@
 import Link from "next/link";
 import { Heart, Coffee } from "lucide-react";
 import { Dictionary } from "@/locales";
+import { getLocalePath } from "@/lib/seo";
 
 interface FooterProps {
   dict: Dictionary
 }
 
 export function Footer({ dict }: FooterProps) {
+  const locale = dict.locale || 'en'
   const footerLinks = {
     product: {
       title: "Product",
       links: [
-        { name: dict.common.home, href: `/${dict.locale || 'en'}/` },
-        { name: dict.common.batch, href: `/${dict.locale || 'en'}/batch-black-and-white-converter/` },
-        { name: dict.common.logo, href: `/${dict.locale || 'en'}/logo-to-black-and-white/` },
-        { name: dict.png.heroBadge, href: `/${dict.locale || 'en'}/png-to-black-and-white/` },
-        { name: dict.common.pdf, href: `/${dict.locale || 'en'}/convert-pdf-to-black-and-white/` },
-        { name: dict.invert.heroBadge, href: `/${dict.locale || 'en'}/invert-image-colors/` },
-        { name: dict.sepia.heroBadge, href: `/${dict.locale || 'en'}/sepia-filter/` },
-        { name: dict.grayscale.heroBadge, href: `/${dict.locale || 'en'}/grayscale-image-converter/` },
-        { name: dict.common.gallery, href: `/${dict.locale || 'en'}/examples/` },
-        { name: dict.newborn.heroBadge, href: `/${dict.locale || 'en'}/newborn-photography-guide/` },
-        { name: dict.common.howToUse, href: `/${dict.locale || 'en'}/how-to-use/` },
-        { name: dict.common.blog, href: `/${dict.locale || 'en'}/blog/` },
+        { name: dict.common.home, href: getLocalePath('/', locale) },
+        { name: dict.common.batch, href: getLocalePath('/batch-black-and-white-converter/', locale) },
+        { name: dict.common.logo, href: getLocalePath('/logo-to-black-and-white/', locale) },
+        { name: dict.png.heroBadge, href: getLocalePath('/png-to-black-and-white/', locale) },
+        { name: dict.common.pdf, href: getLocalePath('/convert-pdf-to-black-and-white/', locale) },
+        { name: dict.invert.heroBadge, href: getLocalePath('/invert-image-colors/', locale) },
+        { name: dict.sepia.heroBadge, href: getLocalePath('/sepia-filter/', locale) },
+        { name: dict.grayscale.heroBadge, href: getLocalePath('/grayscale-image-converter/', locale) },
+        { name: dict.common.gallery, href: getLocalePath('/examples/', locale) },
+        { name: dict.newborn.heroBadge, href: getLocalePath('/newborn-photography-guide/', locale) },
+        { name: dict.common.howToUse, href: getLocalePath('/how-to-use/', locale) },
+        { name: dict.common.blog, href: getLocalePath('/blog/', locale) },
       ],
     },
     support: {
       title: "Support",
       links: [
-        { name: dict.common.faq, href: `/${dict.locale || 'en'}/faq/` },
-        { name: dict.common.contact, href: `/${dict.locale || 'en'}/contact/` },
-        { name: dict.common.about, href: `/${dict.locale || 'en'}/about/` },
+        { name: dict.common.faq, href: getLocalePath('/faq/', locale) },
+        { name: dict.common.contact, href: getLocalePath('/contact/', locale) },
+        { name: dict.common.about, href: getLocalePath('/about/', locale) },
       ],
     },
     legal: {
       title: "Legal",
       links: [
-        { name: dict.common.privacy, href: `/${dict.locale || 'en'}/privacy/` },
-        { name: dict.common.terms, href: `/${dict.locale || 'en'}/terms/` },
+        { name: dict.common.privacy, href: getLocalePath('/privacy/', locale) },
+        { name: dict.common.terms, href: getLocalePath('/terms/', locale) },
       ],
     },
   };
@@ -48,14 +50,14 @@ export function Footer({ dict }: FooterProps) {
         {/* Main content area */}
         <div className="grid md:grid-cols-4 gap-12 mb-12">
           <div className="md:col-span-1 space-y-4">
-            <Link prefetch={false} href={`/${dict.locale || 'en'}/`} className="text-xl font-bold tracking-tighter">
+            <Link prefetch={false} href={getLocalePath('/', locale)} className="text-xl font-bold tracking-tighter">
               BWConverter
             </Link>
             <p className="text-sm text-gray-500 leading-relaxed">
               {dict.layout.footerDesc}
             </p>
             <div className="pt-2">
-              <Link prefetch={false} href={`/${dict.locale || 'en'}/about/`}>
+              <Link prefetch={false} href={getLocalePath('/about/', locale)}>
                 <Badge variant="outline" className="cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-900 transition-colors">
                   <Coffee className="w-3 h-3 mr-2" />
                   {dict.layout.footerBadge}
@@ -103,7 +105,7 @@ export function Footer({ dict }: FooterProps) {
             {/* Language Switcher Links */}
             <div className="flex items-center space-x-3 text-xs text-gray-400">
               <span className="font-semibold text-gray-500">Language:</span>
-              <Link prefetch={false} href="/en/" className={`hover:text-primary-600 transition-colors ${dict.locale === 'en' ? 'font-bold text-gray-900 dark:text-white underline' : ''}`}>
+              <Link prefetch={false} href="/" className={`hover:text-primary-600 transition-colors ${dict.locale === 'en' ? 'font-bold text-gray-900 dark:text-white underline' : ''}`}>
                 🇺🇸 English
               </Link>
               <span>•</span>
@@ -113,6 +115,10 @@ export function Footer({ dict }: FooterProps) {
               <span>•</span>
               <Link prefetch={false} href="/de/" className={`hover:text-primary-600 transition-colors ${dict.locale === 'de' ? 'font-bold text-gray-900 dark:text-white underline' : ''}`}>
                 🇩🇪 Deutsch
+              </Link>
+              <span>•</span>
+              <Link prefetch={false} href="/ja/" className={`hover:text-primary-600 transition-colors ${dict.locale === 'ja' ? 'font-bold text-gray-900 dark:text-white underline' : ''}`}>
+                🇯🇵 日本語
               </Link>
             </div>
 

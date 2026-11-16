@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { Card } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { canonicalUrl, getPageAlternates } from '@/lib/seo'
+import { canonicalUrl, getPageAlternates, getLocalePath } from '@/lib/seo'
 import { getBlogPosts } from '@/lib/blog'
 import Image from 'next/image'
 import { 
@@ -141,7 +141,7 @@ export default function BlogPage({ params }: Props) {
                       </div>
                     </div>
                       
-                    <Link href={`/${dict.locale || 'en'}/blog/${featuredPost.id}`}>
+                    <Link href={getLocalePath(`/blog/${featuredPost.id}`, dict.locale)}>
                       <Button size="lg">
                         {dict.blog.readArticle}
                         <ArrowRight className="w-4 h-4 ml-2" />
@@ -217,7 +217,7 @@ export default function BlogPage({ params }: Props) {
                         {dict.blog.by} {post.author}
                       </div>
                       
-                      <Link href={`/${dict.locale || 'en'}/blog/${post.id}`}>
+                      <Link href={getLocalePath(`/blog/${post.id}`, dict.locale)}>
                         <Button variant="outline" size="sm">
                           {dict.blog.readMore}
                           <ArrowRight className="w-3 h-3 ml-1" />

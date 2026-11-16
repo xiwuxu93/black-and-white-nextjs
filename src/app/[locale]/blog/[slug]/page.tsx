@@ -18,7 +18,7 @@ import { notFound } from 'next/navigation'
 import { BlogInteractions } from '@/components/blog/blog-interactions'
 import { BlogHeaderActions } from '@/components/blog/blog-header-actions'
 import { blogPosts, blogPostList, BlogPost } from '@/data/blog-posts'
-import { canonicalUrl, SITE_URL, getPageAlternates } from '@/lib/seo'
+import { canonicalUrl, SITE_URL, getPageAlternates, getLocalePath } from '@/lib/seo'
 import { getDictionary } from '@/locales'
 import { StructuredData } from '@/components/seo/structured-data'
 
@@ -236,12 +236,32 @@ export default function BlogPostPage({ params }: Props) {
     ...MarkdownComponents,
     a: ({ href, children, ...props }: any) => {
       if (!href) return <span>{children}</span>
+      if (href.startsWith('#')) {
+        return (
+          <a
+            href={href}
+            className="text-primary-600 hover:text-primary-700 dark:text-primary-400 dark:hover:text-primary-300 underline underline-offset-4"
+            {...props}
+          >
+            {children}
+          </a>
+        )
+      }
+      const isStaticAsset = /\.(jpg|jpeg|png|webp|gif|svg|pdf|zip)$/i.test(href)
+      if (isStaticAsset) {
+        return (
+          <a
+            href={href}
+            className="text-primary-600 hover:text-primary-700 dark:text-primary-400 dark:hover:text-primary-300 underline underline-offset-4"
+            {...props}
+          >
+            {children}
+          </a>
+        )
+      }
       const isInternal = href.startsWith('/') && !href.startsWith('//')
       if (isInternal) {
-        const cleanHref = href.startsWith(`/${params.locale}/`) || href === `/${params.locale}` 
-          ? href 
-          : `/${params.locale}${href}`
-        const finalHref = cleanHref.replace(/\/+/g, '/')
+        const finalHref = getLocalePath(href, params.locale)
         return (
           <Link 
             href={finalHref} 
@@ -336,7 +356,7 @@ export default function BlogPostPage({ params }: Props) {
         <StructuredData type="article" data={articleSchemaData} />
         {/* Navigation */}
         <div className="mb-8">
-          <Link href={`/${dict.locale || 'en'}/blog`}>
+          <Link href={getLocalePath('/blog', dict.locale)}>
             <Button variant="outline">
               <ArrowLeft className="w-4 h-4 mr-2" />
               {dict.blogDetail.btnBack}
@@ -520,7 +540,7 @@ export default function BlogPostPage({ params }: Props) {
                   <Card key={item.title} className="p-4 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800">
                     <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">{item.title}</h3>
                     <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">{item.description}</p>
-                    <Link href={`/${dict.locale || 'en'}${item.href}`} className="inline-flex items-center text-primary-600 dark:text-primary-400 text-sm font-medium">
+                    <Link href={getLocalePath(item.href, dict.locale)} className="inline-flex items-center text-primary-600 dark:text-primary-400 text-sm font-medium">
                       {dict.blogDetail.readMoreLink}
                       <ArrowRight className="w-4 h-4 ml-1" />
                     </Link>
@@ -549,7 +569,7 @@ export default function BlogPostPage({ params }: Props) {
                       {related.category} • {related.readTime}
                     </p>
                   </div>
-                  <Link href={`/${dict.locale || 'en'}/blog/${related.id}`} className="mt-4 inline-flex items-center text-primary-600 dark:text-primary-400 text-xs font-semibold hover:underline">
+                  <Link href={getLocalePath(`/blog/${related.id}`, dict.locale)} className="mt-4 inline-flex items-center text-primary-600 dark:text-primary-400 text-xs font-semibold hover:underline">
                     {dict.blogDetail.readArticleLink} <ArrowRight className="w-3.5 h-3.5 ml-1" />
                   </Link>
                 </Card>

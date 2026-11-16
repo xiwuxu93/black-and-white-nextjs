@@ -13,6 +13,7 @@ import {
   Star
 } from "lucide-react"
 import { Dictionary } from "@/locales"
+import { getLocalePath } from "@/lib/seo"
 
 interface Example {
   id: string
@@ -121,7 +122,7 @@ export function ExamplesGrid({ dict }: ExamplesGridProps) {
   }
 
   const tryExample = (example: Example) => {
-    window.location.href = `/${dict.locale || 'en'}/`
+    window.location.href = getLocalePath('/', dict.locale)
   }
 
   return (

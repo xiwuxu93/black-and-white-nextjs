@@ -1,15 +1,15 @@
 'use client'
 
 import { WithContext, WebSite, SiteNavigationElement } from 'schema-dts'
-import { canonicalUrl } from '@/lib/seo'
+import { canonicalUrl, getLocalePath } from '@/lib/seo'
 import { usePathname } from 'next/navigation'
 
 export function NavigationStructuredData() {
   const pathname = usePathname()
   const localeSegment = pathname?.split('/')[1] || 'en'
-  const currentLocale = ['en', 'es', 'de'].includes(localeSegment) ? localeSegment : 'en'
+  const currentLocale = ['es', 'de', 'ja'].includes(localeSegment) ? localeSegment : 'en'
 
-  const homeUrl = canonicalUrl(`/${currentLocale}/`)
+  const homeUrl = canonicalUrl(getLocalePath('/', currentLocale))
   const websiteData: WithContext<WebSite> = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
@@ -31,8 +31,8 @@ export function NavigationStructuredData() {
       },
       {
         '@type': 'WebPage',
-        '@id': canonicalUrl(`/${currentLocale}/batch-black-and-white-converter`),
-        url: canonicalUrl(`/${currentLocale}/batch-black-and-white-converter`),
+        '@id': canonicalUrl(getLocalePath('/batch-black-and-white-converter', currentLocale)),
+        url: canonicalUrl(getLocalePath('/batch-black-and-white-converter', currentLocale)),
         name: 'Batch Black and White Converter',
         description: 'Convert multiple image files in one workflow.',
         isPartOf: {
@@ -42,8 +42,8 @@ export function NavigationStructuredData() {
       },
       {
         '@type': 'WebPage',
-        '@id': canonicalUrl(`/${currentLocale}/logo-to-black-and-white`),
-        url: canonicalUrl(`/${currentLocale}/logo-to-black-and-white`),
+        '@id': canonicalUrl(getLocalePath('/logo-to-black-and-white', currentLocale)),
+        url: canonicalUrl(getLocalePath('/logo-to-black-and-white', currentLocale)),
         name: 'Logo to Black and White',
         description: 'Convert PNG and SVG logo assets while preserving transparency.',
         isPartOf: {
@@ -53,8 +53,8 @@ export function NavigationStructuredData() {
       },
       {
         '@type': 'WebPage',
-        '@id': canonicalUrl(`/${currentLocale}/examples`),
-        url: canonicalUrl(`/${currentLocale}/examples`),
+        '@id': canonicalUrl(getLocalePath('/examples', currentLocale)),
+        url: canonicalUrl(getLocalePath('/examples', currentLocale)),
         name: 'Black and White Examples',
         description: 'Before and after conversion examples with style notes.',
         isPartOf: {
@@ -64,8 +64,8 @@ export function NavigationStructuredData() {
       },
       {
         '@type': 'WebPage',
-        '@id': canonicalUrl(`/${currentLocale}/newborn-photography-guide`),
-        url: canonicalUrl(`/${currentLocale}/newborn-photography-guide`),
+        '@id': canonicalUrl(getLocalePath('/newborn-photography-guide', currentLocale)),
+        url: canonicalUrl(getLocalePath('/newborn-photography-guide', currentLocale)),
         name: 'Newborn Photography Guide',
         description: 'Lighting and workflow notes for newborn black and white edits.',
         isPartOf: {
@@ -75,8 +75,8 @@ export function NavigationStructuredData() {
       },
       {
         '@type': 'WebPage',
-        '@id': canonicalUrl(`/${currentLocale}/how-to-use`),
-        url: canonicalUrl(`/${currentLocale}/how-to-use`),
+        '@id': canonicalUrl(getLocalePath('/how-to-use', currentLocale)),
+        url: canonicalUrl(getLocalePath('/how-to-use', currentLocale)),
         name: 'How to Use',
         description: 'Step-by-step workflow and troubleshooting guidance.',
         isPartOf: {
@@ -86,8 +86,8 @@ export function NavigationStructuredData() {
       },
       {
         '@type': 'WebPage',
-        '@id': canonicalUrl(`/${currentLocale}/blog`),
-        url: canonicalUrl(`/${currentLocale}/blog`),
+        '@id': canonicalUrl(getLocalePath('/blog', currentLocale)),
+        url: canonicalUrl(getLocalePath('/blog', currentLocale)),
         name: 'Photography Blog',
         description: 'Guides and practical notes for black and white editing.',
         isPartOf: {
@@ -97,8 +97,8 @@ export function NavigationStructuredData() {
       },
       {
         '@type': 'WebPage',
-        '@id': canonicalUrl(`/${currentLocale}/faq`),
-        url: canonicalUrl(`/${currentLocale}/faq`),
+        '@id': canonicalUrl(getLocalePath('/faq', currentLocale)),
+        url: canonicalUrl(getLocalePath('/faq', currentLocale)),
         name: 'FAQ',
         description: 'Common questions about conversion, exports, and privacy.',
         isPartOf: {
@@ -108,8 +108,8 @@ export function NavigationStructuredData() {
       },
       {
         '@type': 'WebPage',
-        '@id': canonicalUrl(`/${currentLocale}/contact`),
-        url: canonicalUrl(`/${currentLocale}/contact`),
+        '@id': canonicalUrl(getLocalePath('/contact', currentLocale)),
+        url: canonicalUrl(getLocalePath('/contact', currentLocale)),
         name: 'Contact',
         description: 'Contact BWConverter support.',
         isPartOf: {
@@ -134,37 +134,37 @@ export function NavigationStructuredData() {
       {
         '@type': 'WebPage',
         name: 'Batch Converter',
-        url: canonicalUrl(`/${currentLocale}/batch-black-and-white-converter`)
+        url: canonicalUrl(getLocalePath('/batch-black-and-white-converter', currentLocale))
       },
       {
         '@type': 'WebPage',
         name: 'Logo Converter',
-        url: canonicalUrl(`/${currentLocale}/logo-to-black-and-white`)
+        url: canonicalUrl(getLocalePath('/logo-to-black-and-white', currentLocale))
       },
       {
         '@type': 'WebPage',
         name: 'Examples',
-        url: canonicalUrl(`/${currentLocale}/examples`)
+        url: canonicalUrl(getLocalePath('/examples', currentLocale))
       },
       {
         '@type': 'WebPage',
         name: 'How to Use',
-        url: canonicalUrl(`/${currentLocale}/how-to-use`)
+        url: canonicalUrl(getLocalePath('/how-to-use', currentLocale))
       },
       {
         '@type': 'WebPage',
         name: 'Blog',
-        url: canonicalUrl(`/${currentLocale}/blog`)
+        url: canonicalUrl(getLocalePath('/blog', currentLocale))
       },
       {
         '@type': 'WebPage',
         name: 'FAQ',
-        url: canonicalUrl(`/${currentLocale}/faq`)
+        url: canonicalUrl(getLocalePath('/faq', currentLocale))
       },
       {
         '@type': 'WebPage',
         name: 'Contact',
-        url: canonicalUrl(`/${currentLocale}/contact`)
+        url: canonicalUrl(getLocalePath('/contact', currentLocale))
       }
     ]
   }

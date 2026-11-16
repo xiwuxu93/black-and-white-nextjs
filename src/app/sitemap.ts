@@ -1,6 +1,6 @@
 import { MetadataRoute } from 'next'
 import { getBlogPosts } from '@/lib/blog'
-import { canonicalUrl } from '@/lib/seo'
+import { canonicalUrl, getLocalePath } from '@/lib/seo'
 
 export const dynamic = 'force-static'
 
@@ -9,7 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const locales = ['en', 'es', 'de', 'ja']
 
   const baseRoutes = [
-    { subpath: '', changeFrequency: 'daily' as const, priority: 1.0 },
+    { subpath: '/', changeFrequency: 'daily' as const, priority: 1.0 },
     { subpath: '/batch-black-and-white-converter', changeFrequency: 'weekly' as const, priority: 0.9 },
     { subpath: '/blog', changeFrequency: 'weekly' as const, priority: 0.8 },
     { subpath: '/logo-to-black-and-white', changeFrequency: 'weekly' as const, priority: 0.85 },
@@ -31,7 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const staticPages = locales.flatMap((locale) =>
     baseRoutes.map((route) => ({
-      url: canonicalUrl(`/${locale}${route.subpath}`),
+      url: canonicalUrl(getLocalePath(route.subpath, locale)),
       lastModified: currentDate,
       changeFrequency: route.changeFrequency,
       priority: route.priority
@@ -43,7 +43,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     blogPosts.map((post) => {
       const lastModifiedSource = post.updatedDate ?? post.publishDate
       return {
-        url: canonicalUrl(`/${locale}/blog/${post.id}`),
+        url: canonicalUrl(getLocalePath(`/blog/${post.id}`, locale)),
         lastModified: lastModifiedSource ? new Date(lastModifiedSource).toISOString() : currentDate,
         changeFrequency: 'monthly' as const,
         priority: 0.8

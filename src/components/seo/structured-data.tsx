@@ -1,5 +1,5 @@
 import { WebSite, WithContext, SoftwareApplication, HowTo, FAQPage, BlogPosting } from 'schema-dts'
-import { canonicalUrl, SITE_URL } from '@/lib/seo'
+import { canonicalUrl, SITE_URL, getLocalePath } from '@/lib/seo'
 
 interface StructuredDataProps {
   type: 'website' | 'application' | 'howto' | 'faq' | 'article'
@@ -10,7 +10,7 @@ export function StructuredData({ type, data }: StructuredDataProps) {
   let structuredData: WithContext<any>
 
   const locale = data?.locale || 'en'
-  const currentUrl = canonicalUrl(`/${locale}/`)
+  const currentUrl = canonicalUrl(getLocalePath('/', locale))
   const currentLanguage = locale === 'ja' ? 'ja-JP' : locale === 'de' ? 'de-DE' : locale === 'es' ? 'es-ES' : 'en-US'
 
   switch (type) {

@@ -2,7 +2,7 @@ import { Metadata } from 'next'
 import { Card } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { canonicalUrl, getPageAlternates } from '@/lib/seo'
+import { canonicalUrl, getPageAlternates, getLocalePath } from '@/lib/seo'
 import {
   Camera,
   Code,
@@ -139,7 +139,7 @@ export default function AboutPage({ params }: Props) {
             </Link>
           </div>
           <div className="mt-12">
-            <Link href={`/${dict.locale || 'en'}/`}>
+            <Link href={getLocalePath('/', dict.locale)}>
               <Button size="lg" className="rounded-full px-10">
                 {dict.about.backConverter}
               </Button>

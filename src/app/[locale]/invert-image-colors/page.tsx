@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { ConverterExperience } from '@/components/home/converter-experience'
-import { canonicalUrl, getPageAlternates } from '@/lib/seo'
+import { canonicalUrl, getPageAlternates, getLocalePath } from '@/lib/seo'
 import { StructuredData } from '@/components/seo/structured-data'
 import { getDictionary } from '@/locales'
 
@@ -91,12 +91,12 @@ function InvertSections({ dict }: { dict: any }) {
               More Tools
             </h2>
             <div className="flex flex-wrap justify-center gap-4 mt-6">
-              <Link href={`/${dict.locale || 'en'}/`}>
+              <Link href={getLocalePath('/', dict.locale)}>
                 <Button variant="outline" size="lg">
                   Black & White Converter
                 </Button>
               </Link>
-              <Link href={`/${dict.locale || 'en'}/logo-to-black-and-white`}>
+              <Link href={getLocalePath('/logo-to-black-and-white', dict.locale)}>
                 <Button variant="outline" size="lg">
                   Logo Converter
                 </Button>

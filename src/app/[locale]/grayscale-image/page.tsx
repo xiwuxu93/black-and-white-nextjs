@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
-import { canonicalUrl, getPageAlternates } from '@/lib/seo'
+import { canonicalUrl, getPageAlternates, getLocalePath } from '@/lib/seo'
 import { getDictionary } from '@/locales'
 import { GrayscaleConceptWidget } from '@/components/pages/grayscale-concept-widget'
 import { BookOpen, Layers, Settings, ShieldAlert, ArrowLeftRight } from 'lucide-react'
@@ -126,7 +126,7 @@ export default function GrayscaleImageDefinitionPage({ params }: Props) {
 
       {/* Footer Call-to-action */}
       <footer className="text-center mt-16 pt-8 border-t border-gray-100 dark:border-gray-800">
-        <Link href={`/${dict.locale || 'en'}/grayscale-image-converter`}>
+        <Link href={getLocalePath('/grayscale-image-converter', dict.locale)}>
           <Button size="lg" className="rounded-2xl">
             {dict.grayscale.heroTitle}
           </Button>

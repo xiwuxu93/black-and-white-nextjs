@@ -352,7 +352,7 @@ export default function PdfPage({ dict }: PdfPageProps) {
       
       // Phase 3: Push virtual pageview to refresh ads
       if (typeof window !== 'undefined') {
-        window.history.pushState({}, '', '/?step=finalizing-pdf')
+        window.history.pushState({}, '', `${window.location.pathname}?step=finalizing-pdf`)
         window.dispatchEvent(new PopStateEvent('popstate'))
       }
 

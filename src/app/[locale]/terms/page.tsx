@@ -3,7 +3,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { FileText, CheckCircle, AlertTriangle, ArrowRight } from 'lucide-react'
 import Link from 'next/link'
-import { canonicalUrl, getPageAlternates } from '@/lib/seo'
+import { canonicalUrl, getPageAlternates, getLocalePath } from '@/lib/seo'
 import { getDictionary } from '@/locales'
 
 interface Props {
@@ -161,7 +161,7 @@ export default function TermsOfServicePage({ params }: Props) {
               </div>
             </div>
             <p className="text-gray-600 dark:text-gray-400">
-              {dict.terms.sec5Desc} <Link href={`/${dict.locale || 'en'}/privacy`} className="text-blue-600 hover:text-blue-800 underline">{dict.common.privacy}</Link>.
+              {dict.terms.sec5Desc} <Link href={getLocalePath('/privacy', dict.locale)} className="text-blue-600 hover:text-blue-800 underline">{dict.common.privacy}</Link>.
             </p>
           </section>
 
@@ -281,12 +281,12 @@ export default function TermsOfServicePage({ params }: Props) {
               >
                 support@bwconverter.com
               </a>
-              <Link href={`/${dict.locale || 'en'}/contact`}>
+              <Link href={getLocalePath('/contact', dict.locale)}>
                 <Button variant="outline">
                   {dict.terms.sec12BtnContact}
                 </Button>
               </Link>
-              <Link href={`/${dict.locale || 'en'}/faq`}>
+              <Link href={getLocalePath('/faq', dict.locale)}>
                 <Button variant="outline">
                   {dict.terms.sec12BtnFaq}
                 </Button>
@@ -302,7 +302,7 @@ export default function TermsOfServicePage({ params }: Props) {
           <p className="text-gray-600 dark:text-gray-400 mb-4">
             {dict.terms.summaryDesc}
           </p>
-          <Link href={`/${dict.locale || 'en'}/`}>
+          <Link href={getLocalePath('/', dict.locale)}>
             <Button>
               {dict.terms.summaryBtn}
               <ArrowRight className="w-4 h-4 ml-2" />

@@ -4,7 +4,7 @@ import { Badge } from '@/components/ui/badge'
 import { Baby } from 'lucide-react'
 import Link from 'next/link'
 import { Breadcrumb } from '@/components/seo/breadcrumb'
-import { canonicalUrl, getPageAlternates } from '@/lib/seo'
+import { canonicalUrl, getPageAlternates, getLocalePath } from '@/lib/seo'
 import { NewbornGuideTabs } from '@/components/pages/newborn-guide-tabs'
 import { getDictionary } from '@/locales'
 
@@ -65,12 +65,12 @@ export default function NewbornPhotographyGuidePage({ params }: Props) {
               {dict.newborn.continueDesc}
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link href={`/${dict.locale || 'en'}/blog`}>
+              <Link href={getLocalePath('/blog', dict.locale)}>
                 <Button variant="outline" size="lg">
                   {dict.newborn.continueBlog}
                 </Button>
               </Link>
-              <Link href={`/${dict.locale || 'en'}/examples`}>
+              <Link href={getLocalePath('/examples', dict.locale)}>
                 <Button variant="outline" size="lg">
                   {dict.newborn.continueExamples}
                 </Button>

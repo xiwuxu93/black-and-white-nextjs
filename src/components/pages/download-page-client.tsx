@@ -16,6 +16,7 @@ import {
 } from 'lucide-react'
 import Link from 'next/link'
 import { Dictionary } from '@/locales'
+import { getLocalePath } from '@/lib/seo'
 
 interface DownloadPageClientProps {
   dict: Dictionary
@@ -28,7 +29,7 @@ export default function DownloadPageClient({ dict }: DownloadPageClientProps) {
   useEffect(() => {
     // If no conversion has occurred, redirect back to home
     if (!data) {
-      router.replace(`/${dict.locale || 'en'}/`)
+      router.replace(getLocalePath('/', dict.locale))
     }
   }, [data, router, dict.locale])
 
@@ -45,7 +46,7 @@ export default function DownloadPageClient({ dict }: DownloadPageClientProps) {
 
   const handleConvertAnother = () => {
     clearConversionData()
-    router.push(`/${dict.locale || 'en'}/`)
+    router.push(getLocalePath('/', dict.locale))
   }
 
   // Calculate compression savings percentage
@@ -175,7 +176,7 @@ export default function DownloadPageClient({ dict }: DownloadPageClientProps) {
                 {dict.downloadPage.guidesList.map((guide: any, idx: number) => (
                   <Link 
                     key={idx}
-                    href={guide.href} 
+                    href={getLocalePath(guide.href, dict.locale)} 
                     className="block text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline flex items-center"
                   >
                     {guide.label}

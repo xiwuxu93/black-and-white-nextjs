@@ -18,6 +18,7 @@ import {
 import Link from 'next/link'
 import Image from 'next/image'
 import { Dictionary } from '@/locales'
+import { getLocalePath } from '@/lib/seo'
 
 interface NewbornGuideTabsProps {
   dict: Dictionary
@@ -200,7 +201,7 @@ export function NewbornGuideTabs({ dict }: NewbornGuideTabsProps) {
 
         {/* CTA */}
         <div className="text-center">
-          <Link href={`/${dict.locale || 'en'}/`}>
+          <Link href={getLocalePath('/', dict.locale)}>
             <Button size="lg" className="bg-pink-600 hover:bg-pink-700">
               <Camera className="w-4 h-4 mr-2" />
               {dict.newborn.homeCta}
@@ -326,10 +327,10 @@ export function NewbornGuideTabs({ dict }: NewbornGuideTabsProps) {
             {dict.newborn.studioCtaDesc}
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link href={`/${dict.locale || 'en'}/batch-black-and-white-converter`}>
+            <Link href={getLocalePath('/batch-black-and-white-converter', dict.locale)}>
               <Button size="lg">{dict.newborn.studioBtnLaunch}</Button>
             </Link>
-            <Link href={`/${dict.locale || 'en'}/contact`}>
+            <Link href={getLocalePath('/contact', dict.locale)}>
               <Button variant="outline" size="lg">
                 {dict.newborn.studioBtnRequest}
               </Button>

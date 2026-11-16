@@ -1,4 +1,6 @@
 export const SITE_URL = 'https://bwconverter.com'
+export const DEFAULT_LOCALE = 'en'
+export const SUPPORTED_LOCALES = ['en', 'es', 'de', 'ja'] as const
 
 const normalizePath = (path: string): string => {
   if (!path || path === '/') {
@@ -8,6 +10,23 @@ const normalizePath = (path: string): string => {
   const hasLeadingSlash = path.startsWith('/')
   const cleanedPath = hasLeadingSlash ? path : `/${path}`
   return cleanedPath.endsWith('/') ? cleanedPath : `${cleanedPath}/`
+}
+
+export const getLocalePath = (path: string = '/', locale: string = DEFAULT_LOCALE): string => {
+  let cleanPath = (path || '/').trim()
+  if (!cleanPath.startsWith('/')) {
+    cleanPath = `/${cleanPath}`
+  }
+
+  // Strip any existing locale prefix (/en, /es, /de, /ja)
+  cleanPath = cleanPath.replace(/^\/(en|es|de|ja)(?=\/|$)/, '') || '/'
+  const normalizedSubpath = normalizePath(cleanPath)
+
+  if (!locale || locale === DEFAULT_LOCALE) {
+    return normalizedSubpath
+  }
+
+  return normalizedSubpath === '/' ? `/${locale}/` : `/${locale}${normalizedSubpath}`
 }
 
 export const canonicalUrl = (path: string = '/'): string => {
@@ -23,18 +42,17 @@ export const absoluteUrl = (path: string = '/'): string => {
 }
 
 export const getPageAlternates = (path: string, locale: string) => {
-  const cleanPath = path.startsWith('/') ? path : `/${path}`
-  const normalizedPath = cleanPath.endsWith('/') ? cleanPath : `${cleanPath}/`
-  const canonical = canonicalUrl(`/${locale}${normalizedPath}`)
+  const enPath = getLocalePath(path, 'en')
+  const canonical = canonicalUrl(getLocalePath(path, locale))
   
   return {
     canonical,
     languages: {
-      'en': canonicalUrl(`/en${normalizedPath}`),
-      'es': canonicalUrl(`/es${normalizedPath}`),
-      'de': canonicalUrl(`/de${normalizedPath}`),
-      'ja': canonicalUrl(`/ja${normalizedPath}`),
-      'x-default': canonicalUrl(`/en${normalizedPath}`)
+      'en': canonicalUrl(enPath),
+      'es': canonicalUrl(getLocalePath(path, 'es')),
+      'de': canonicalUrl(getLocalePath(path, 'de')),
+      'ja': canonicalUrl(getLocalePath(path, 'ja')),
+      'x-default': canonicalUrl(enPath)
     }
   }
 }

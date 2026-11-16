@@ -40,7 +40,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: canonicalUrl('/en/'),
+    url: canonicalUrl('/'),
     title: 'Black and White Converter | Convert Image to Black and White Online',
     description: 'Free online black and white converter. Convert image to black and white in your browser with high-quality monochrome & grayscale presets. 100% free, private & instant.',
     siteName: 'BWConverter - Black and White Converter',
@@ -75,13 +75,13 @@ export const metadata: Metadata = {
     },
   },
   alternates: {
-    canonical: canonicalUrl('/en/'),
+    canonical: canonicalUrl('/'),
     languages: {
-      'en': 'https://bwconverter.com/en/',
+      'en': 'https://bwconverter.com/',
       'es': 'https://bwconverter.com/es/',
       'de': 'https://bwconverter.com/de/',
       'ja': 'https://bwconverter.com/ja/',
-      'x-default': 'https://bwconverter.com/en/'
+      'x-default': 'https://bwconverter.com/'
     }
   },
   manifest: '/manifest.json',

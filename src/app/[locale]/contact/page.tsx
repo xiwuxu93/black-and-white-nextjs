@@ -3,7 +3,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Mail, MessageSquare, HelpCircle, Shield } from 'lucide-react'
 import Link from 'next/link'
-import { canonicalUrl, getPageAlternates } from '@/lib/seo'
+import { canonicalUrl, getPageAlternates, getLocalePath } from '@/lib/seo'
 import { getDictionary } from '@/locales'
 
 interface Props {
@@ -78,7 +78,7 @@ export default function ContactPage({ params }: Props) {
             <p className="text-gray-600 dark:text-gray-400 mb-4">
               {dict.contact.faqDesc}
             </p>
-            <Link href={`/${dict.locale || 'en'}/faq`}>
+            <Link href={getLocalePath('/faq', dict.locale)}>
               <Button variant="outline" className="w-full">
                 {dict.contact.faqButton}
               </Button>

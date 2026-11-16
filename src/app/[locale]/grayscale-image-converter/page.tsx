@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { ConverterExperience } from '@/components/home/converter-experience'
-import { canonicalUrl, getPageAlternates } from '@/lib/seo'
+import { canonicalUrl, getPageAlternates, getLocalePath } from '@/lib/seo'
 import { StructuredData } from '@/components/seo/structured-data'
 import { getDictionary } from '@/locales'
 
@@ -54,7 +54,7 @@ function GrayscaleSections({ dict }: { dict: any }) {
         <p className="text-gray-600 dark:text-gray-400 mb-6 leading-relaxed">
           {dict.grayscale.guideDesc}
         </p>
-        <Link href={`/${dict.locale || 'en'}/grayscale-image`}>
+        <Link href={getLocalePath('/grayscale-image', dict.locale)}>
           <Button variant="default" className="rounded-2xl px-6">
             {dict.grayscale.btnGuide}
           </Button>
@@ -81,12 +81,12 @@ function GrayscaleSections({ dict }: { dict: any }) {
             {dict.grayscale.moreToolsTitle}
           </h2>
           <div className="flex flex-wrap justify-center gap-4 mt-6">
-            <Link href={`/${dict.locale || 'en'}/`}>
+            <Link href={getLocalePath('/', dict.locale)}>
               <Button variant="outline" size="lg">
                 {dict.grayscale.btnBw}
               </Button>
             </Link>
-            <Link href={`/${dict.locale || 'en'}/convert-pdf-to-black-and-white`}>
+            <Link href={getLocalePath('/convert-pdf-to-black-and-white', dict.locale)}>
               <Button variant="outline" size="lg">
                 {dict.grayscale.btnPdf}
               </Button>

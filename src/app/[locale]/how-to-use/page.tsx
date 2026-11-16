@@ -12,7 +12,7 @@ import {
   AlertTriangle
 } from 'lucide-react'
 import Link from 'next/link'
-import { canonicalUrl, getPageAlternates } from '@/lib/seo'
+import { canonicalUrl, getPageAlternates, getLocalePath } from '@/lib/seo'
 import { getDictionary } from '@/locales'
 
 interface Props {
@@ -46,14 +46,14 @@ export default function HowToUsePage({ params }: Props) {
 
   const proWorkflows = dict.howToUse.workflows.map((flow: any, idx: number) => {
     const hrefs = [
-      `/${params.locale}/batch-black-and-white-converter`,
-      `/${params.locale}/faq`,
-      `/${params.locale}/privacy`
+      getLocalePath('/batch-black-and-white-converter', params.locale),
+      getLocalePath('/faq', params.locale),
+      getLocalePath('/privacy', params.locale)
     ]
     return {
       ...flow,
       link: {
-        href: hrefs[idx] || `/${params.locale}/`,
+        href: hrefs[idx] || getLocalePath('/', params.locale),
         label: flow.linkLabel
       }
     }
@@ -195,13 +195,13 @@ export default function HowToUsePage({ params }: Props) {
             {dict.howToUse.bottomTitle}
           </h2>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link href={`/${dict.locale || 'en'}/`}>
+            <Link href={getLocalePath('/', dict.locale)}>
               <Button size="lg">
                 {dict.howToUse.btnStart}
                 <ArrowRight className="w-4 h-4 ml-2" />
               </Button>
             </Link>
-            <Link href={`/${dict.locale || 'en'}/batch-black-and-white-converter`}>
+            <Link href={getLocalePath('/batch-black-and-white-converter', dict.locale)}>
               <Button variant="outline" size="lg">
                 {dict.howToUse.btnBatch}
               </Button>

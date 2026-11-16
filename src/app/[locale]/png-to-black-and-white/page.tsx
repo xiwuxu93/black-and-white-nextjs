@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { ConverterExperience } from '@/components/home/converter-experience'
-import { getPageAlternates } from '@/lib/seo'
+import { getPageAlternates, getLocalePath } from '@/lib/seo'
 import { StructuredData } from '@/components/seo/structured-data'
 import { getDictionary } from '@/locales'
 
@@ -100,22 +100,22 @@ function PngSections({ dict }: { dict: any }) {
         <div className="max-w-3xl mx-auto text-center">
           <h2>{dict.png.otherToolsTitle}</h2>
           <div className="flex flex-wrap justify-center gap-4 mt-6">
-            <Link href={`/${dict.locale || 'en'}/`}>
+            <Link href={getLocalePath('/', dict.locale)}>
               <Button variant="outline" size="lg">
                 Black & White Converter
               </Button>
             </Link>
-            <Link href={`/${dict.locale || 'en'}/logo-to-black-and-white`}>
+            <Link href={getLocalePath('/logo-to-black-and-white', dict.locale)}>
               <Button variant="outline" size="lg">
                 Logo Converter
               </Button>
             </Link>
-            <Link href={`/${dict.locale || 'en'}/convert-pdf-to-black-and-white`}>
+            <Link href={getLocalePath('/convert-pdf-to-black-and-white', dict.locale)}>
               <Button variant="outline" size="lg">
                 PDF Converter
               </Button>
             </Link>
-            <Link href={`/${dict.locale || 'en'}/batch-black-and-white-converter`}>
+            <Link href={getLocalePath('/batch-black-and-white-converter', dict.locale)}>
               <Button variant="outline" size="lg">
                 Batch Converter
               </Button>

@@ -3,7 +3,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { ChevronDown, HelpCircle, CheckCircle, ArrowRight } from 'lucide-react'
 import Link from 'next/link'
-import { canonicalUrl, getPageAlternates } from '@/lib/seo'
+import { canonicalUrl, getPageAlternates, getLocalePath } from '@/lib/seo'
 import { StructuredData } from '@/components/seo/structured-data'
 import { getDictionary } from '@/locales'
 
@@ -98,13 +98,13 @@ export default function FAQPage({ params }: Props) {
             {dict.faqPage.stillQuestionsDesc}
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link href={`/${dict.locale || 'en'}/`}>
+            <Link href={getLocalePath('/', dict.locale)}>
               <Button size="lg">
                 {dict.faqPage.btnTryConverter}
                 <ArrowRight className="w-4 h-4 ml-2" />
               </Button>
             </Link>
-            <Link href={`/${dict.locale || 'en'}/how-to-use`}>
+            <Link href={getLocalePath('/how-to-use', dict.locale)}>
               <Button variant="outline" size="lg">
                 {dict.faqPage.btnReadGuide}
               </Button>

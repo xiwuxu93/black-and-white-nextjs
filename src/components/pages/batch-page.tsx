@@ -247,7 +247,7 @@ export default function BatchPage({ dict }: BatchPageProps) {
 
   const downloadAll = useCallback(async () => {
     if (typeof window !== 'undefined') {
-      window.history.pushState({}, '', '/batch-black-and-white-converter?step=download-all')
+      window.history.pushState({}, '', `${window.location.pathname}?step=download-all`)
       window.dispatchEvent(new PopStateEvent('popstate'))
     }
     for (const image of processedImages) {

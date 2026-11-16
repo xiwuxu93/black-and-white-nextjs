@@ -3,7 +3,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Shield, CheckCircle, AlertCircle, ArrowRight } from 'lucide-react'
 import Link from 'next/link'
-import { canonicalUrl, getPageAlternates } from '@/lib/seo'
+import { canonicalUrl, getPageAlternates, getLocalePath } from '@/lib/seo'
 import { getDictionary } from '@/locales'
 
 interface Props {
@@ -354,12 +354,12 @@ export default function PrivacyPolicyPage({ params }: Props) {
               {dict.privacy.sections.sec10Desc}
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
-              <Link href={`/${dict.locale || 'en'}/faq`}>
+              <Link href={getLocalePath('/faq', dict.locale)}>
                 <Button variant="outline">
                   Visit FAQ
                 </Button>
               </Link>
-              <Link href={`/${dict.locale || 'en'}/about`}>
+              <Link href={getLocalePath('/about', dict.locale)}>
                 <Button variant="outline">
                   Contact Information
                 </Button>
@@ -375,7 +375,7 @@ export default function PrivacyPolicyPage({ params }: Props) {
           <p className="text-gray-600 dark:text-gray-400 mb-4">
             {dict.privacy.summaryDesc}
           </p>
-          <Link href={`/${dict.locale || 'en'}/`}>
+          <Link href={getLocalePath('/', dict.locale)}>
             <Button>
               {dict.privacy.summaryBtn}
               <ArrowRight className="w-4 h-4 ml-2" />
