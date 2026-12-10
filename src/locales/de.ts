@@ -570,7 +570,7 @@ export const de = {
       sec3AlertTitle: 'Wir Teilen Ihre Bilder Niemals',
       sec3AlertDesc: 'Da Ihre Bilder niemals unsere Server erreichen, gibt es nichts zu teilen.',
       sec3Sub1: 'Drittanbieter-Dienste',
-      sec3Desc1: 'Wir nutzen Werbedienste wie Google AdSense und Mediavine.',
+      sec3Desc1: 'Wir nutzen Werbedienste wie Google AdSense.',
       sec3Bullets1: [
         'Google Analytics (Anonyme Statistiken)',
         'Google AdSense / DoubleClick (Werbung)'
@@ -603,8 +603,8 @@ export const de = {
         'Nutzung von Ad-Blockern',
         'Deaktivierung von Cookies'
       ],
-      sec6Title: '6. Werbung & Cookies (Google AdSense & Mediavine)',
-      sec6P1: 'Wir nutzen Google AdSense und Mediavine zur Einbindung von Werbeanzeigen. Dabei können Cookies verwendet werden.',
+      sec6Title: '6. Werbung & Cookies (Google AdSense)',
+      sec6P1: 'Wir nutzen Google AdSense zur Einbindung von Werbeanzeigen. Dabei können Cookies verwendet werden.',
       sec6P2: 'Sie können die Verwendung personalisierter Werbung in den Google-Einstellungen anpassen.',
       sec6P3: 'Weitere Informationen finden Sie auf den Opt-Out-Seiten der Network Advertising Initiative.',
       sec7Title: '7. Cookies & Lokaler Speicher',

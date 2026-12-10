@@ -609,8 +609,7 @@ export const es = {
       sec3Desc1: 'Hacemos uso de los siguientes servicios de terceros:',
       sec3Bullets1: [
         'Google Analytics: Estadísticas anónimas de uso del sitio',
-        'Google AdSense / DoubleClick: Red de anuncios publicitarios de terceros',
-        'Journey by Mediavine: Gestión y optimización de espacios publicitarios'
+        'Google AdSense / DoubleClick: Red de anuncios publicitarios de terceros'
       ],
       sec3Sub2: 'Requerimientos Legales',
       sec3Desc2: 'Al no almacenar datos personales ni archivos de usuario, no disponemos de registros que puedan ser revelados a terceros.',
@@ -644,8 +643,8 @@ export const es = {
         'Desactivación de cookies en la configuración del navegador'
       ],
 
-      sec6Title: '6. Publicidad y Cookies (Google AdSense y Mediavine)',
-      sec6P1: 'Utilizamos proveedores como Google AdSense y Journey by Mediavine para mostrar anuncios cuando visitas nuestra web. Estos proveedores pueden usar cookies e identificadores para personalizar los anuncios basándose en tus visitas a este y otros sitios web.',
+      sec6Title: '6. Publicidad y Cookies (Google AdSense)',
+      sec6P1: 'Utilizamos Google AdSense para mostrar anuncios cuando visitas nuestra web. Google puede usar cookies e identificadores para personalizar los anuncios basándose en tus visitas a este y otros sitios web.',
       sec6P2: 'El uso de la cookie de DoubleClick permite a Google y a sus socios mostrar anuncios basados en las visitas realizadas por los usuarios en nuestro sitio o en otros sitios de Internet.',
       sec6P3: 'Puedes inhabilitar la publicidad personalizada visitando la configuración de anuncios de Google en https://adssettings.google.com o la plataforma de deshabilitación NAI en https://optout.networkadvertising.org.',
 

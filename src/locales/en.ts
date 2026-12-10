@@ -438,8 +438,7 @@ export const en = {
       sec3Desc1: 'We use the following third-party services that may collect anonymous data:',
       sec3Bullets1: [
         'Google Analytics: Website usage statistics (anonymous)',
-        'Google AdSense / DoubleClick: Third-party advertising services',
-        'Journey by Mediavine: Advertising management and optimization services'
+        'Google AdSense / DoubleClick: Third-party advertising services'
       ],
       sec3Sub2: 'Legal Requirements',
       sec3Desc2: 'We may disclose information if required by law, court order, or government regulation. However, since we don\'t collect personal images or detailed user data, there would be very little to disclose.',
@@ -479,8 +478,8 @@ export const en = {
         'Installing Google Analytics opt-out extensions'
       ],
 
-      sec6Title: '6. Advertising and Cookies (Google AdSense & Mediavine)',
-      sec6P1: 'We use Google AdSense and partner with Journey by Mediavine to serve personalized advertisements when you visit our website. Google AdSense and Mediavine use cookies, device identifiers, and similar technologies to collect information about your visits to this website and other sites across the internet to serve advertisements tailored to your interests and measure ad performance.',
+      sec6Title: '6. Advertising and Cookies (Google AdSense)',
+      sec6P1: 'We use Google AdSense to serve advertisements when you visit our website. Google AdSense uses cookies, device identifiers, and similar technologies to collect information about your visits to this website and other sites across the internet to serve advertisements tailored to your interests and measure ad performance.',
       sec6P2: 'Google\'s use of the DoubleClick cookie enables it and its partners to serve ads to our users based on their visit to our sites and/or other sites on the Internet. You can manage your consent preferences or opt out of personalized tracking at any time by interacting with the cookie consent banner presented on our website.',
       sec6P3: 'Alternatively, you may opt out of a third-party vendor\'s use of cookies for personalized advertising by visiting the Network Advertising Initiative (NAI) opt-out page at https://optout.networkadvertising.org, the Digital Advertising Alliance (DAA) choice page at https://optout.aboutads.info, or Google\'s Ad Settings page at https://adssettings.google.com.',
 

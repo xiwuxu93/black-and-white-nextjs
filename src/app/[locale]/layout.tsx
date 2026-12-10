@@ -8,10 +8,8 @@ import GoogleAnalytics from '@/components/analytics/google-analytics'
 import { StructuredData } from '@/components/seo/structured-data'
 import { NavigationStructuredData } from '@/components/seo/navigation-structured-data'
 import { canonicalUrl } from '@/lib/seo'
-import Script from 'next/script'
 
 const inter = { className: 'font-sans' }
-const enableAds = process.env.NEXT_PUBLIC_ENABLE_ADS === 'true'
 
 export const dynamic = 'force-static'
 
@@ -121,17 +119,12 @@ export default function RootLayout({
         {/* Google AdSense Site Verification Meta Tag */}
         <meta name="google-adsense-account" content="ca-pub-4855228928819714" />
 
-        {/* Preconnect to Journey ad script server to reduce latency */}
-        <link rel="preconnect" href="https://scripts.scriptwrapper.com" />
-        <link rel="dns-prefetch" href="https://scripts.scriptwrapper.com" />
-
-        {/* Load Journey ads script as early as possible without blocking HTML parsing */}
+        {/* Google AdSense Auto Ads Script */}
         {process.env.NODE_ENV === 'production' && (
           <script
             async
-            src="https://scripts.scriptwrapper.com/tags/6be4f521-ca9d-4437-9b0c-41cf46b08702.js"
-            data-noptimize="1"
-            data-cfasync="false"
+            src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4855228928819714"
+            crossOrigin="anonymous"
           />
         )}
       </head>

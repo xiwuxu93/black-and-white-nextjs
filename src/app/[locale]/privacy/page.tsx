@@ -259,7 +259,7 @@ export default function PrivacyPolicyPage({ params }: Props) {
             </div>
           </section>
 
-          {/* Advertising and Cookies (Mediavine Journey) */}
+          {/* Advertising and Cookies (Google AdSense) */}
           <section className="article-section">
             <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">
               {dict.privacy.sections.sec6Title}
@@ -270,9 +270,9 @@ export default function PrivacyPolicyPage({ params }: Props) {
               <p>{dict.privacy.sections.sec6P3}</p>
               <ul className="list-disc ml-6 space-y-1">
                 <li>
-                  Mediavine Privacy Policy:{' '}
-                  <a className="underline" href="https://www.mediavine.com/ad-partners-privacy-policy/" rel="noopener noreferrer" target="_blank">
-                    https://www.mediavine.com/ad-partners-privacy-policy/
+                  Google Advertising Privacy &amp; Terms:{' '}
+                  <a className="underline" href="https://policies.google.com/technologies/ads" rel="noopener noreferrer" target="_blank">
+                    https://policies.google.com/technologies/ads
                   </a>
                 </li>
                 <li>

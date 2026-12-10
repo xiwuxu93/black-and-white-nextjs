@@ -438,8 +438,7 @@ export const ja = {
       sec3Desc1: '匿名データを収集する可能性のある以下のサードパーティサービスを使用しています:',
       sec3Bullets1: [
         'Google Analytics: ウェブサイトの使用統計（匿名）',
-        'Google AdSense / DoubleClick: サードパーティの広告サービス',
-        'Journey by Mediavine: 広告管理と最適化サービス'
+        'Google AdSense / DoubleClick: サードパーティの広告サービス'
       ],
       sec3Sub2: '法的要件',
       sec3Desc2: '法律、裁判所の命令、または政府の規制によって要求された場合、情報を開示することがあります。ただし、個人の画像や詳細なユーザーデータを収集していないため、開示するものはほとんどありません。',
@@ -479,8 +478,8 @@ export const ja = {
         'Google Analyticsのオプトアウト拡張機能をインストールする'
       ],
 
-      sec6Title: '6. 広告とCookie（Google AdSenseとMediavine）',
-      sec6P1: 'Google AdSenseを使用し、Journey by Mediavineと提携して、ウェブサイト訪問時にパーソナライズされた広告を配信しています。Google AdSenseとMediavineは、Cookie、デバイス識別子、および同様のテクノロジーを使用して、このウェブサイトやインターネット上の他のサイトへの訪問に関する情報を収集し、興味に合わせた広告を配信し、広告のパフォーマンスを測定します。',
+      sec6Title: '6. 広告とCookie（Google AdSense）',
+      sec6P1: 'Google AdSenseを使用して、ウェブサイト訪問時にパーソナライズされた広告を配信しています。Google AdSenseは、Cookie、デバイス識別子、および同様のテクノロジーを使用して、このウェブサイトやインターネット上の他のサイトへの訪問に関する情報を収集し、興味に合わせた広告を配信し、広告のパフォーマンスを測定します。',
       sec6P2: 'GoogleのDoubleClick Cookieの使用により、Googleとそのパートナーは、当社のサイトやインターネット上の他のサイトへの訪問に基づいて広告を配信できます。ウェブサイトに表示されるCookie同意バナーを操作することで、いつでも同意の好みを管理したり、パーソナライズされた追跡をオプトアウトしたりできます。',
       sec6P3: 'または、Network Advertising Initiative (NAI) のオプトアウトページ (https://optout.networkadvertising.org)、Digital Advertising Alliance (DAA) の選択ページ (https://optout.aboutads.info)、またはGoogleの広告設定ページ (https://adssettings.google.com) にアクセスして、サードパーティベンダーによるパーソナライズされた広告のためのCookieの使用をオプトアウトできます。',
 
